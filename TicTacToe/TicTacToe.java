@@ -14,8 +14,11 @@ public class TicTacToe {
         initBoard();
         printBoard();
 
-        playerMove();
-        printBoard();
+        for (int i = 0; i < 4; i++) {
+            playerMove();
+            computerMove();
+            printBoard();
+        }
 
     }
 
@@ -65,6 +68,22 @@ public class TicTacToe {
                 }
                 board[row][col] = 'X';
                 break;
+            }
+        }
+    }
+    //Add computerMove with random position
+    public static void computerMove() {
+        boolean valid = false;
+
+        while (!valid) {
+            int position = random.nextInt(9) + 1;
+            int row = (position - 1) / 3;
+            int col = (position - 1) % 3;
+
+            if (board[row][col] == ' ') {
+                board[row][col] = 'O';
+                valid = true;
+                System.out.println("Computer chose position: " + position);
             }
         }
     }
