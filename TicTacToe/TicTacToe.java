@@ -10,10 +10,22 @@ public class TicTacToe {
 
     public static void main(String[] args) {
         System.out.println("=======Welcome to tic tac toe game=======");
-        initBoard();
-        playRound();
+        int rounds = 0;
+        do {
+            System.out.print("How many rounds do you want to play? ");
+            try {
+                rounds = input.nextInt();
+                if (rounds < 1) {
+                    System.out.println("Please enter 1 or more.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a number!");
+                input.next();
+                rounds = 0;
+            }
+        } while (rounds < 1);
 
-
+        playRounds(rounds);
     }
 
     public static void initBoard() {
@@ -138,5 +150,40 @@ public class TicTacToe {
                 return 'O';
             }
         }
+    }
+    //Plays the given number of rounds.
+    public static void playRounds(int rounds) {
+        int playerScore = 0;
+        int computerScore = 0;
+        int draws = 0;
+
+        for (int round = 1; round <= rounds; round++) {
+            System.out.println("===== Round " + round + " of " + rounds + " =====");
+            char result = playRound();
+
+            switch (result) {
+                case 'X':
+                    playerScore++;
+                    break;
+                case 'O':
+                    computerScore++;
+                    break;
+                case 'D':
+                    draws++;
+            }
+
+            System.out.println("Score: You: " + playerScore
+                    + " | Computer: " + computerScore
+                    + " | Draws: " + draws);
+        }
+        System.out.println("===== Final Result =====");
+        if (playerScore > computerScore) {
+            System.out.println("You are the champion! \uD83C\uDFC6");
+        } else if (computerScore > playerScore) {
+            System.out.println("Computer is the champion! \uD83C\uDFC6");
+        } else {
+            System.out.println("No winner, it's a tie! ⚖\uFE0F");
+        }
+
     }
 }
