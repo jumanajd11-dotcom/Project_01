@@ -11,13 +11,8 @@ public class TicTacToe {
     public static void main(String[] args) {
         System.out.println("=======Welcome to tic tac toe game=======");
         initBoard();
-        printBoard();
+        playRound();
 
-        for (int i = 0; i < 4; i++) {
-            playerMove();
-            computerMove();
-            printBoard();
-        }
 
     }
 
@@ -117,5 +112,31 @@ public class TicTacToe {
             }
         }
         return true;
+    }
+    //Add playRound game loop
+    public static char playRound() {
+        initBoard();
+        printBoard();
+
+        while (true) {
+            playerMove();
+            printBoard();
+            if (checkWinner('X')) {
+                System.out.println("You win! \uD83C\uDF89");
+                return 'X';
+            }
+            if (isBoardFull()) {
+                System.out.println("It's a draw! \uD83E\uDD1D");
+                return 'D';
+            }
+
+            computerMove();
+            printBoard();
+
+            if (checkWinner('O')) {
+                System.out.println("Computer wins! \uD83D\uDCBB");
+                return 'O';
+            }
+        }
     }
 }
