@@ -1,5 +1,6 @@
 import java.util.Random;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class TicTacToe {
 
@@ -11,6 +12,9 @@ public class TicTacToe {
         System.out.println("=======Welcome to tic tac toe game=======");
 
         initBoard();
+        printBoard();
+
+        playerMove();
         printBoard();
 
     }
@@ -32,5 +36,36 @@ public class TicTacToe {
             }
         }
         System.out.println();
+    }
+    //Add playerMove with position validation
+    public static void playerMove() {
+
+        while (true) {
+            System.out.println("Enter number from 1 to 9: ");
+            int position;
+
+            try {
+                position = input.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a number!");
+                input.nextLine();
+                continue;
+            }
+
+            if (position < 1 || position > 9) {
+                System.out.println("Invalid! Choose a number from 1 to 9.");
+            } else {
+                int row = (position - 1) / 3;
+                int col = (position - 1) % 3;
+
+
+                if (board[row][col] != ' ') {
+                    System.out.println("This position is taken! Try again.");
+                    continue;
+                }
+                board[row][col] = 'X';
+                break;
+            }
+        }
     }
 }
